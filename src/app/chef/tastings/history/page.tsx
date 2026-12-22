@@ -23,7 +23,7 @@ export default function HistoryPage() {
   useEffect(() => {
     fetch("/api/tastings")
       .then((r) => r.json())
-      .then(setSessions)
+      .then((data) => setSessions(Array.isArray(data) ? data : []))
       .finally(() => setLoading(false));
   }, []);
 

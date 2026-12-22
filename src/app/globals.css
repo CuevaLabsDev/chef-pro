@@ -127,3 +127,18 @@ body {
 input[type="checkbox"] {
   accent-color: var(--primary);
 }
+
+@keyframes intro-step {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-step {
+  animation: intro-step 0.28s ease;
+}

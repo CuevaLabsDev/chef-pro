@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { Send, Bot, User, Loader2, Zap, BarChart3, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { AiMarkdown } from "@/components/ai/AiMarkdown";
 import { cn } from "@/lib/utils";
 
 interface Message {
@@ -284,8 +285,10 @@ export function AiChatPanel({ initialSessionId }: { initialSessionId?: string })
                   <span className="size-1.5 rounded-full bg-muted-foreground animate-bounce [animation-delay:150ms]" />
                   <span className="size-1.5 rounded-full bg-muted-foreground animate-bounce [animation-delay:300ms]" />
                 </div>
+              ) : msg.role === "model" ? (
+                <AiMarkdown content={msg.content} />
               ) : (
-                <MessageContent content={msg.content} />
+                <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
               )}
 
               {msg.role === "model" && !msg.streaming && msg.agentUsed && (
@@ -337,46 +340,6 @@ export function AiChatPanel({ initialSessionId }: { initialSessionId?: string })
           Enter to send · Shift+Enter for new line
         </div>
       </div>
-    </div>
-  );
-}
-
-function MessageContent({ content }: { content: string }) {
-  const lines = content.split("\n");
-  return (
-    <div className="space-y-1 whitespace-pre-wrap leading-relaxed">
-      {lines.map((line, i) => {
-        if (line.startsWith("## ")) {
-          return (
-            <div key={i} className="font-semibold text-sm mt-2 first:mt-0">
-              {line.slice(3)}
-            </div>
-          );
-        }
-        if (line.startsWith("### ")) {
-          return (
-            <div key={i} className="font-medium text-xs mt-1.5 first:mt-0">
-              {line.slice(4)}
-            </div>
-          );
-        }
-        if (line.startsWith("**") && line.endsWith("**")) {
-          return (
-            <div key={i} className="font-semibold">
-              {line.slice(2, -2)}
-            </div>
-          );
-        }
-        if (line.startsWith("- ") || line.startsWith("• ")) {
-          return (
-            <div key={i} className="flex gap-1.5">
-              <span className="mt-1 shrink-0 size-1 rounded-full bg-current opacity-60" />
-              <span>{line.slice(2)}</span>
-            </div>
-          );
-        }
-        return <div key={i}>{line}</div>;
-      })}
     </div>
   );
 }

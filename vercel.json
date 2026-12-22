@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/keep-alive.mjs": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "supabase-keep-alive": {
+      "schedule": "0 6,18 * * *",
+      "function": "api/keep-alive"
+    }
+  }
+}

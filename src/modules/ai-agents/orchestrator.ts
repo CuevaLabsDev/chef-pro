@@ -8,7 +8,7 @@ import { runTastingIntelligenceAgent } from "./agents/tasting-intelligence";
 import { runMenuReviewAgent } from "./agents/menu-review";
 import { runOpsAssistantAgent } from "./agents/ops-assistant";
 import { MENU_REVIEW_PROMPT, OPS_ASSISTANT_PROMPT, TASTING_INTELLIGENCE_PROMPT } from "./prompts";
-import { CHEFPRO_TOOLS, executeTool, type ToolContext } from "./tools";
+import { CHEFPRO_TOOLS, safeExecuteTool, type ToolContext } from "./tools";
 import type { AgentName } from "./types";
 
 interface HistoryMessage {
@@ -112,7 +112,7 @@ export async function* runOrchestratorStream(
         id: fc.id,
         name: fc.name,
         response: {
-          result: await executeTool(fc.name, fc.args, context),
+          result: await safeExecuteTool(fc.name, fc.args, context),
         },
       }))
     );

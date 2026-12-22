@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Camera, FileText, Loader2, ShieldCheck, Upload } from "lucide-react";
 import { toast } from "sonner";
+import { AiMarkdown } from "@/components/ai/AiMarkdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -225,9 +226,13 @@ export default function ComplianceUploadPage() {
               <CardTitle className="text-base">Latest audit</CardTitle>
               <Badge variant="secondary">{latest.status.replace("_", " ")}</Badge>
             </div>
-            <p className="text-sm text-muted-foreground">
-              {latest.summary ?? "Audit saved. AI summary was not generated."}
-            </p>
+            {latest.summary ? (
+              <AiMarkdown content={latest.summary} variant="muted" />
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Audit saved. AI summary was not generated.
+              </p>
+            )}
             {latest.needsHumanReview && (
               <p className="text-sm font-medium">
                 AI-assisted potential issues need manager review.

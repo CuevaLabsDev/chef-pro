@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { AiMarkdown } from "@/components/ai/AiMarkdown";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -63,10 +63,8 @@ export function InsightCard({ report }: { report: InsightReport }) {
           </span>
         </div>
 
-        <div className="prose prose-sm dark:prose-invert max-w-none text-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
-          <ReactMarkdown>{expanded ? report.content : preview}</ReactMarkdown>
-          {!expanded && isLong && <span className="text-muted-foreground text-sm">...</span>}
-        </div>
+        <AiMarkdown content={expanded ? report.content : preview} />
+        {!expanded && isLong && <span className="text-muted-foreground text-sm">...</span>}
 
         {isLong && (
           <Button

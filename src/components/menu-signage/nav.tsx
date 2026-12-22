@@ -58,7 +58,7 @@ export function MenuSignageNav({ user }: MenuSignageNavProps) {
           <div className="flex items-center gap-3">
             <span className="text-sm text-muted-foreground hidden sm:inline">{user.name}</span>
             <button
-              onClick={() => signOut({ callbackUrl: "/login" })}
+              onClick={() => signOut({ callbackUrl: "/" })}
               className="text-sm text-muted-foreground hover:text-foreground"
             >
               Sign out

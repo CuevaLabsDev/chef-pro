@@ -19,7 +19,9 @@
     "db:push": "prisma db push",
     "db:seed": "npx tsx prisma/seed.ts",
     "db:setup-prod": "npx tsx scripts/setup-production-db.ts",
-    "job:check-deadlines": "npx tsx scripts/check-deadlines.ts"
+    "job:check-deadlines": "npx tsx scripts/check-deadlines.ts",
+    "demo:build": "node submission/build-demo.mjs",
+    "demo:verify-elevenlabs": "node submission/verify-elevenlabs.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -33,6 +35,8 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@supabase/supabase-js": "^2.49.4",
     "@tailwindcss/typography": "^0.5.19",
+    "@vercel/functions": "^4.0.6",
+    "@vercel/schedules": "^0.1.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -69,6 +73,7 @@
     "eslint-config-next": "16.1.6",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.4",
+    "playwright": "^1.52.0",
     "prettier": "^3.6.2",
     "prisma": "^7.4.2",
     "tailwindcss": "^4",

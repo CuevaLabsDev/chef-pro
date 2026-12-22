@@ -467,7 +467,7 @@ function SidebarContent({
             "w-full gap-2 text-muted-foreground hover:text-destructive",
             collapsed ? "justify-center px-0" : "justify-start"
           )}
-          onClick={() => signOut({ callbackUrl: "/login" })}
+          onClick={() => signOut({ callbackUrl: "/" })}
         >
           <LogOut className="size-4" />
           {!collapsed && <span>Sign out</span>}
@@ -636,7 +636,7 @@ function MobileSidebar({ user }: { user: AppSidebarProps["user"] }) {
             variant="ghost"
             size="sm"
             className="w-full justify-start gap-2 text-muted-foreground hover:text-destructive"
-            onClick={() => signOut({ callbackUrl: "/login" })}
+            onClick={() => signOut({ callbackUrl: "/" })}
           >
             <LogOut className="size-4" />
             Sign out

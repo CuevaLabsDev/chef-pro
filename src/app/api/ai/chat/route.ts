@@ -79,6 +79,7 @@ export async function POST(req: NextRequest) {
           },
         ]);
       } catch (err) {
+        console.error("[AI Chat] stream failed:", err);
         const errorMsg = err instanceof Error ? err.message : "AI service error";
         controller.enqueue(
           encoder.encode(`data: ${JSON.stringify({ type: "error", error: errorMsg })}\n\n`)

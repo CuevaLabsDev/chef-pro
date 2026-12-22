@@ -128,6 +128,20 @@ export interface ToolContext {
   user: EffectiveUserContext;
 }
 
+export async function safeExecuteTool(
+  name: string,
+  args: ToolArgs,
+  context: ToolContext
+): Promise<unknown> {
+  try {
+    return await executeTool(name, args, context);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Tool execution failed";
+    console.error(`[AI Tool] ${name} failed:`, err);
+    return { error: message };
+  }
+}
+
 export async function executeTool(
   name: string,
   args: ToolArgs,

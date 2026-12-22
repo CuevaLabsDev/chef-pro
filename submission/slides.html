@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ChefPro — Presentation</title>
+  <style>
+    @page { size: 16in 9in; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #fff;
+    }
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* —— Title —— */
+    .slide-title {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 40%, #0ea5e9 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 5rem;
+    }
+    .slide-title .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+    .slide-title h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .slide-title .subtitle {
+      font-size: 1.5rem;
+      opacity: 0.92;
+      max-width: 42rem;
+      line-height: 1.5;
+    }
+    .slide-title .meta {
+      margin-top: auto;
+      padding-top: 3rem;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* —— Split layout —— */
+    .slide-split {
+      display: grid;
+      grid-template-columns: 38% 62%;
+      height: 100%;
+    }
+    .slide-split .copy {
+      padding: 3rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+    }
+    .slide-split .copy h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+    .slide-split .copy p {
+      font-size: 1.1rem;
+      line-height: 1.65;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+    .slide-split .copy ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+    .slide-split .copy li {
+      font-size: 1rem;
+      color: #334155;
+      padding: 0.4rem 0 0.4rem 1.25rem;
+      position: relative;
+    }
+    .slide-split .copy li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.85rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0ea5e9;
+    }
+  .shot-wrap {
+      padding: 1.75rem;
+      background: linear-gradient(160deg, #e0f2fe 0%, #f1f5f9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot-wrap img {
+      width: 100%;
+      max-height: calc(100vh - 3.5rem);
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    /* —— Full bleed product —— */
+    .slide-product {
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-product .header {
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid #334155;
+    }
+    .slide-product .header h2 {
+      color: #38bdf8;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .slide-product .header span {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    .slide-product .shot-full {
+      flex: 1;
+      padding: 0.75rem 1.25rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-product .shot-full img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    /* —— Problem (dark) —— */
+    .slide-problem {
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide-problem h2 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 2rem;
+    }
+    .slide-problem .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .slide-problem .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .slide-problem .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #e2e8f0;
+    }
+    .slide-problem .card p {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* —— Tech + business —— */
+    .slide-tech {
+      padding: 3.5rem 4.5rem;
+      background: #fff;
+    }
+    .slide-tech h2 {
+      font-size: 2.25rem;
+      color: #0369a1;
+      margin-bottom: 1.5rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .two-col h3 {
+      font-size: 1.1rem;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+    .two-col p, .two-col li {
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .two-col ul { padding-left: 1.2rem; }
+
+    .slide-close {
+      background: linear-gradient(135deg, #0369a1, #0c4a6e);
+      color: #fff;
+      padding: 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .slide-close h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .slide-close p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 0.5rem; }
+    .slide-close .links { margin-top: 2rem; font-size: 1rem; opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Title -->
+  <section class="slide slide-title">
+    <span class="badge">lablab.ai · Enterprise Food Ops</span>
+    <h1>ChefPro</h1>
+    <p class="subtitle">AI-assisted food service operations — tastings, compliance, menu signage, and ops intelligence in one platform.</p>
+    <p class="meta">chefproai.vercel.app · github.com/CuevaLabsDev/chef-pro</p>
+  </section>
+
+  <!-- 2. Problem -->
+  <section class="slide slide-problem">
+    <h2>The Problem</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Fragmented workflows</h3>
+        <p>Tastings, signage, counts, and closing checks live in spreadsheets, texts, and photos.</p>
+      </div>
+      <div class="card">
+        <h3>Late compliance signals</h3>
+        <p>Gaps surface after service—not during the shift when teams can act.</p>
+      </div>
+      <div class="card">
+        <h3>No cross-location view</h3>
+        <p>Leadership lacks one source of truth across campuses and meal periods.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Solution overview + login -->
+  <section class="slide slide-split">
+    <div class="copy">
+      <h2>One platform, every role</h2>
+      <p>ChefPro unifies daily operations with role-based portals and an immutable audit trail.</p>
+      <ul>
+        <li>Chefs — mobile-first tasting capture</li>
+        <li>Compliance — closing photos & temp logs</li>
+        <li>Ops — analytics & Gemini AI assistant</li>
+      </ul>
+    </div>
+    <div class="shot-wrap">
+      <img src="screenshots/01-login.png" alt="ChefPro login" />
+    </div>
+  </section>
+
+  <!-- 4. Chef -->
+  <section class="slide slide-split">
+    <div class="copy">
+      <h2>Daily tastings</h2>
+      <p>Chefs run structured tasting sessions with ratings, temperature checks, and photos—aligned to configurable standards and deadlines.</p>
+    </div>
+    <div class="shot-wrap">
+      <img src="screenshots/02-chef-dashboard.png" alt="Chef today's tasks" />
+    </div>
+  </section>
+
+  <!-- 5. Chef history -->
+  <section class="slide slide-product">
+    <div class="header">
+      <h2>Chef portal</h2>
+      <span>Tasting history & session tracking</span>
+    </div>
+    <div class="shot-full">
+      <img src="screenshots/03-chef-tasting.png" alt="Chef tasting history" />
+    </div>
+  </section>
+
+  <!-- 6. Compliance -->
+  <section class="slide slide-split">
+    <div class="copy">
+      <h2>AI-assisted compliance</h2>
+      <p>Staff upload closing photos and temperature logs. Gemini flags <strong>potential issues for manager review</strong>—not auto-verdicts.</p>
+    </div>
+    <div class="shot-wrap">
+      <img src="screenshots/04-compliance.png" alt="Compliance uploads" />
+    </div>
+  </section>
+
+  <!-- 7. Ops dashboard -->
+  <section class="slide slide-product">
+    <div class="header">
+      <h2>Operations dashboard</h2>
+      <span>Real-time KPIs, trends, and session status</span>
+    </div>
+    <div class="shot-full">
+      <img src="screenshots/05-ops-dashboard.png" alt="Ops dashboard" />
+    </div>
+  </section>
+
+  <!-- 8. AI Assistant -->
+  <section class="slide slide-split">
+    <div class="copy">
+      <h2>Ops AI Assistant</h2>
+      <p>Gemini-powered assistant with scoped tools—query tastings, menu packets, and compliance metrics in natural language.</p>
+    </div>
+    <div class="shot-wrap">
+      <img src="screenshots/06-ops-ai.png" alt="AI Assistant" />
+    </div>
+  </section>
+
+  <!-- 9. Tech -->
+  <section class="slide slide-tech">
+    <h2>Technology</h2>
+    <div class="tags">
+      <span class="tag">Next.js 16</span>
+      <span class="tag">Prisma 7</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Supabase Storage</span>
+      <span class="tag">Gemini API</span>
+      <span class="tag">NextAuth</span>
+      <span class="tag">3-tier RBAC</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>AI that assists, not replaces</h3>
+        <ul>
+          <li>Vision review for closing photos</li>
+          <li>Temperature log parsing & PDF archive</li>
+          <li>Tool-calling ops assistant</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Enterprise-ready foundation</h3>
+        <ul>
+          <li>Immutable field-level audit trail</li>
+          <li>Modular monolith architecture</li>
+          <li>Multi-location configuration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Close -->
+  <section class="slide slide-close">
+    <h2>Thank you</h2>
+    <p>Demo: *@chefpro.demo / chefpro123</p>
+    <p>Live app · Open source · Built for multi-location food service</p>
+    <div class="links">
+      <p>https://chefproai.vercel.app</p>
+      <p>https://github.com/CuevaLabsDev/chef-pro</p>
+    </div>
+  </section>
+
+</body>
+</html>

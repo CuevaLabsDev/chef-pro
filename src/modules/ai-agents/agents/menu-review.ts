@@ -1,6 +1,6 @@
 import { createAgentChat, getResponseText, toFunctionResponseContent } from "../client";
 import { MENU_REVIEW_PROMPT } from "../prompts";
-import { CHEFPRO_TOOLS, executeTool, type ToolContext } from "../tools";
+import { CHEFPRO_TOOLS, safeExecuteTool, type ToolContext } from "../tools";
 
 export async function runMenuReviewAgent(
   userMessage: string,
@@ -24,7 +24,7 @@ export async function runMenuReviewAgent(
         id: fc.id,
         name: fc.name ?? "",
         response: {
-          result: await executeTool(
+          result: await safeExecuteTool(
             fc.name ?? "",
             (fc.args as Record<string, unknown>) ?? {},
             context

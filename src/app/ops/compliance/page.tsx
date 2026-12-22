@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
+import { AiMarkdown } from "@/components/ai/AiMarkdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -273,9 +274,11 @@ export default function OpsCompliancePage() {
               </p>
             ) : (
               <>
-                <p className="text-sm text-muted-foreground">
-                  {selected.summary ?? "No summary available."}
-                </p>
+                {selected.summary ? (
+                  <AiMarkdown content={selected.summary} variant="muted" />
+                ) : (
+                  <p className="text-sm text-muted-foreground">No summary available.</p>
+                )}
                 <div className="flex flex-col gap-2">
                   {selected.assets.map((asset) => (
                     <Button
@@ -318,7 +321,11 @@ export default function OpsCompliancePage() {
                           <span className="font-medium">{issue.title}</span>
                           <Badge variant="secondary">{issue.severity}</Badge>
                         </div>
-                        <p className="mt-1 text-muted-foreground">{issue.description}</p>
+                        {issue.description ? (
+                          <div className="mt-1">
+                            <AiMarkdown content={issue.description} variant="muted" />
+                          </div>
+                        ) : null}
                       </div>
                     ))
                   )}

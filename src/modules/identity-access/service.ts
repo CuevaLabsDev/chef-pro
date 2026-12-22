@@ -112,11 +112,12 @@ function toEffectiveContext(user: UserWithContext): EffectiveUserContext {
 }
 
 export function hasPermission(user: EffectiveUserContext, permissionKey: PermissionKey) {
-  return user.permissionKeys.includes(permissionKey);
+  return (user.permissionKeys ?? []).includes(permissionKey);
 }
 
 export function hasAnyPermission(user: EffectiveUserContext, permissionKeys: PermissionKey[]) {
-  return permissionKeys.some((permissionKey) => user.permissionKeys.includes(permissionKey));
+  const keys = user.permissionKeys ?? [];
+  return permissionKeys.some((permissionKey) => keys.includes(permissionKey));
 }
 
 export async function createUser(input: CreateUserInput) {

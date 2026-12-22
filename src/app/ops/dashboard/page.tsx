@@ -111,7 +111,7 @@ export default function OpsDashboard() {
     ])
       .then(([sessionsData, statsData, ratingsData, amendmentsData]) => {
         setSessions(Array.isArray(sessionsData) ? sessionsData : []);
-        setStats(statsData);
+        setStats(statsData?.today ? statsData : null);
         setMealRatings(Array.isArray(ratingsData) ? ratingsData : []);
         setAmendments(Array.isArray(amendmentsData) ? amendmentsData : []);
       })

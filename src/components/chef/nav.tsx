@@ -31,7 +31,7 @@ export function ChefNav({ user }: ChefNavProps) {
           <div className="flex items-center gap-3">
             <span className="text-sm text-muted-foreground">{user.name}</span>
             <button
-              onClick={() => signOut({ callbackUrl: "/login" })}
+              onClick={() => signOut({ callbackUrl: "/" })}
               className="text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Sign out"
             >

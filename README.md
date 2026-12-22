@@ -2,6 +2,24 @@
 
 **Enterprise-grade food service operations platform for tastings, menu signage, daily counts, and AI-assisted compliance intelligence.**
 
+## Hackathon demo
+
+|                       |                                                                        |
+| --------------------- | ---------------------------------------------------------------------- |
+| **Live app**          | https://chefproai.vercel.app                                           |
+| **Repository**        | https://github.com/CuevaLabsDev/chef-pro                               |
+| **Submission assets** | [`submission/`](submission/) (slides PDF, cover, copy-paste form text) |
+
+**Demo accounts** (password: `chefpro123` for all):
+
+| Role               | Email               |
+| ------------------ | ------------------- |
+| Ops dashboard + AI | `ops@chefpro.demo`  |
+| Chef tastings      | `chef@chefpro.demo` |
+| Compliance uploads | `fte@chefpro.demo`  |
+
+Recommended judge flow: chef tastings → compliance closing photos → ops analytics → AI Assistant.
+
 ChefPro digitizes daily food-service operations: tasting workflows, menu packet execution, count sheets, closing verification, temperature-log ingestion, compliance tracking, and audit trails. Built for multi-location campuses where food quality, regulatory compliance, and operational visibility are critical.
 
 ## Key Features
